@@ -15,8 +15,8 @@ Use it for price monitoring, assortment tracking, competitor analysis, product r
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Reverb Product API](#reverb-product-api) | `/v2/reverb/product` | 2 | Reverb Product API |
-| [Reverb Search API](#reverb-search-api) | `/v2/reverb/search` | 2 | Reverb Search API |
+| [Reverb Product API](#reverb-product-api) | `/v2/reverb/product` | 200 | Reverb Product API |
+| [Reverb Search API](#reverb-search-api) | `/v2/reverb/search` | 200 | Reverb Search API |
 
 ## Table of contents
 
@@ -49,7 +49,7 @@ pip install requests        # Python
 
 Reverb Product API: fetch full listing data from a Reverb URL or listing id. Returns pricing, specs, images, description and shop info via browser rendering.
 
-`GET | POST https://api.piloterr.com/v2/reverb/product` · **2 credits per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/reverb/product` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -208,7 +208,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 Reverb Search API: search music gear listings by keyword, query string or marketplace URL on Reverb. Returns prices, thumbnails and pagination via browser rendering.
 
-`GET | POST https://api.piloterr.com/v2/reverb/search` · **2 credits per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/reverb/search` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -376,7 +376,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/reverb/product` **2**, `/v2/reverb/search` **2**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/reverb/product` **200**, `/v2/reverb/search` **200**. See the [Piloterr website](https://www.piloterr.com) for plans.
 
 ### What data does the Reverb API return?
 
