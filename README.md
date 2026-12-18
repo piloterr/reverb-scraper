@@ -8,15 +8,15 @@
 
 The **Piloterr Reverb Scraper API** lets you extract public data from Reverb as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Reverb Product API** — Reverb Product API: fetch full listing data from a Reverb URL or listing id.
-- **Reverb Search API** — Reverb Search API: search music gear listings by keyword, query string or marketplace URL on Reverb.
+- **Reverb Product API** — Reverb product API: get a full Reverb listing from its URL or numeric id, with price, specs, images, description, shop info and availability.
+- **Reverb Search API** — Reverb search API: search music gear listings on Reverb by keyword, query string or marketplace URL, with prices, thumbnails and pagination.
 
 Use it for price monitoring, assortment tracking, competitor analysis, product research or catalog enrichment.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Reverb Product API](#reverb-product-api) | `/v2/reverb/product` | 200 | Reverb Product API |
-| [Reverb Search API](#reverb-search-api) | `/v2/reverb/search` | 200 | Reverb Search API |
+| [Reverb Product API](#reverb-product-api) | `/v2/reverb/product` | 200 | Reverb product API |
+| [Reverb Search API](#reverb-search-api) | `/v2/reverb/search` | 200 | Reverb search API |
 
 ## Table of contents
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## Reverb Product API
 
-Reverb Product API: fetch full listing data from a Reverb URL or listing id. Returns pricing, specs, images, description and shop info via browser rendering.
+Reverb product API: get a full Reverb listing from its URL or numeric id, with price, specs, images, description, shop info and availability.
 
 `GET | POST https://api.piloterr.com/v2/reverb/product` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -206,7 +206,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 ## Reverb Search API
 
-Reverb Search API: search music gear listings by keyword, query string or marketplace URL on Reverb. Returns prices, thumbnails and pagination via browser rendering.
+Reverb search API: search music gear listings on Reverb by keyword, query string or marketplace URL, with prices, thumbnails and pagination.
 
 `GET | POST https://api.piloterr.com/v2/reverb/search` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
