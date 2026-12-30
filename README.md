@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="Reverb Scraper API by Piloterr – scrape Reverb data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=reverb-scraper"><img src="images/banner.png" alt="Reverb Scraper API by Piloterr – scrape Reverb data as JSON" width="100%"></a>
 </p>
 
 # Reverb Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=reverb-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr Reverb Scraper API** lets you extract public data from Reverb as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Reverb Product API** — Reverb product API: get a full Reverb listing from its URL or numeric id, with price, specs, images, description, shop info and availability.
-- **Reverb Search API** — Reverb search API: search music gear listings on Reverb by keyword, query string or marketplace URL, with prices, thumbnails and pagination.
+- **Reverb Product API** — Get one Reverb listing from its URL or id: price, condition, year, finish, photos, description, shop and stock as structured JSON.
+- **Reverb Search API** — Search Reverb music gear listings by keyword: title, make, model, year, price, condition, photo, shop and pagination.
 
 Use it for price monitoring, assortment tracking, competitor analysis, product research or catalog enrichment.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Reverb Product API](#reverb-product-api) | `/v2/reverb/product` | 200 | Reverb product API |
-| [Reverb Search API](#reverb-search-api) | `/v2/reverb/search` | 200 | Reverb search API |
+| [Reverb Product API](#reverb-product-api) | `/v2/reverb/product` | 200 | Get one Reverb listing from its URL or id |
+| [Reverb Search API](#reverb-search-api) | `/v2/reverb/search` | 200 | Search Reverb music gear listings by keyword |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for price monitoring, assortment tracking, competitor analysis, product r
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=reverb-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## Reverb Product API
 
-Reverb product API: get a full Reverb listing from its URL or numeric id, with price, specs, images, description, shop info and availability.
+Get one Reverb listing from its URL or id: price, condition, year, finish, photos, description, shop and stock as structured JSON.
 
 `GET | POST https://api.piloterr.com/v2/reverb/product` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -87,10 +87,10 @@ type ReverbProduct = {
   make?: string;
   shop?: {
     name?: string;
-    slug?: string;
+    slug?: unknown;
     shop_id?: string;
-    location?: string;
-    feedback_percentage?: number;
+    location?: unknown;
+    feedback_percentage?: unknown;
   };
   year?: number;
   model?: string;
@@ -99,14 +99,12 @@ type ReverbProduct = {
   title?: string;
   finish?: string;
   images?: string[];
-  category?: string;
   currency?: string;
   condition?: string;
   image_url?: string;
   inventory?: number;
   listing_id?: string;
   description?: string;
-  listing_type?: string;
   price_display?: string;
   offers_enabled?: boolean;
 };
@@ -143,33 +141,32 @@ Example response from the API reference, abridged — real values depend on the 
 
 ```json
 {
-  "url": "https://reverb.com/fr/item/96933467-aria-pro-ii-xx-deluxe-1983-matsumoku-noir",
-  "make": "Aria",
+  "url": "https://reverb.com/item/105280600",
+  "make": "Fender",
   "shop": {
-    "name": "etienne Vintage Shop",
-    "slug": "etiennes-shop-59",
-    "shop_id": "4508650",
-    "location": "HARFLEUR, France",
-    "feedback_percentage": 100
+    "name": "The Bonfires Vintage",
+    "slug": null,
+    "shop_id": "24133",
+    "location": null,
+    "feedback_percentage": null
   },
-  "year": 1983,
-  "model": "XX Deluxe",
-  "price": 580,
-  "state": "live",
-  "title": "Aria Pro II XX Deluxe 1983(Matsumoku) - Noir",
-  "finish": "Noir",
+  "year": 1972,
+  "model": "Telecaster precision bass",
+  "price": 4995,
+  "state": "Live",
+  "title": "Fender Telecaster precision bass 1972 - Maple original vintage USA tele",
+  "finish": "Maple",
   "images": [
-    "https://rvb-img.reverb.com/i/s--4w_SZaeX--/quality=medium-low,height=800,width=800,fit=contain/ef1fd9bd-45f5-43fe-a27a-2cfb776430aa.jpeg"
+    "https://rvb-img.reverb.com/i/s--le_VKUEn--/quality=medium-low,height=800,width=800,fit=contain/ea805a14-8c4a-40e5-9337-c6d539627843.jpeg",
+    "https://rvb-img.reverb.com/i/s--5dukgwp2--/quality=medium-low,height=800,width=800,fit=contain/fdf0843c-09cf-4029-8374-c28f1fe8e979.jpeg"
   ],
-  "category": "Guitares électriques",
-  "currency": "EUR",
-  "condition": "Correct",
-  "image_url": "https://rvb-img.reverb.com/i/s--4w_SZaeX--/quality=medium-low,height=800,width=800,fit=contain/ef1fd9bd-45f5-43fe-a27a-2cfb776430aa.jpeg",
-  "inventory": 0,
-  "listing_id": "96933467",
-  "description": "<p><b><strong>Aria Pro II XX Deluxe 1983(Matsumoku) - Noir</strong></b></p>",
-  "listing_type": "MAKE_AN_OFFER",
-  "price_display": "€580",
+  "currency": "USD",
+  "condition": "Good",
+  "image_url": "https://rvb-img.reverb.com/i/s--le_VKUEn--/quality=medium-low,height=800,width=800,fit=contain/ea805a14-8c4a-40e5-9337-c6d539627843.jpeg",
+  "inventory": 1,
+  "listing_id": "105280600",
+  "description": "<p>Worldwide Shipping!</p><p>Original vintage 1972 Fender telecaster bass, complete with original case!</p><p>Killer playing 100% origina…",
+  "price_display": "$4,995",
   "offers_enabled": true
 }
 ```
@@ -178,35 +175,33 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `url` | string |  |
-| `make` | string |  |
-| `shop` | object |  |
+| `url` | string | Listing URL |
+| `make` | string | Brand |
+| `shop` | object | Seller shop |
 | `shop.name` | string |  |
-| `shop.slug` | string |  |
+| `shop.slug` | null |  |
 | `shop.shop_id` | string |  |
-| `shop.location` | string |  |
-| `shop.feedback_percentage` | integer |  |
-| `year` | integer |  |
-| `model` | string |  |
-| `price` | integer |  |
-| `state` | string |  |
-| `title` | string |  |
-| `finish` | string |  |
-| `images` | string[] |  |
-| `category` | string |  |
-| `currency` | string |  |
-| `condition` | string |  |
-| `image_url` | string |  |
-| `inventory` | integer |  |
-| `listing_id` | string |  |
-| `description` | string |  |
-| `listing_type` | string |  |
-| `price_display` | string |  |
-| `offers_enabled` | boolean |  |
+| `shop.location` | null |  |
+| `shop.feedback_percentage` | null |  |
+| `year` | integer | Year of the instrument |
+| `model` | string | Model |
+| `price` | integer | Price |
+| `state` | string | Listing state |
+| `title` | string | Listing title |
+| `finish` | string | Finish or colour |
+| `images` | string[] | All photos |
+| `currency` | string | Currency code |
+| `condition` | string | Item condition |
+| `image_url` | string | Main photo |
+| `inventory` | integer | Units left |
+| `listing_id` | string | Reverb listing id |
+| `description` | string | Seller description in HTML |
+| `price_display` | string | Formatted price |
+| `offers_enabled` | boolean | Whether offers are accepted |
 
 ## Reverb Search API
 
-Reverb search API: search music gear listings on Reverb by keyword, query string or marketplace URL, with prices, thumbnails and pagination.
+Search Reverb music gear listings by keyword: title, make, model, year, price, condition, photo, shop and pagination.
 
 `GET | POST https://api.piloterr.com/v2/reverb/search` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -214,9 +209,9 @@ Reverb search API: search music gear listings on Reverb by keyword, query string
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Search keyword, query string, or full Reverb marketplace URL. |
-| `page` | number | — | 1-based page number override (default: read from URL or `1`). |
-| `return_page_source` | boolean | — | When `true`, return the raw HTML page source as `{"result": "..."}` instead of structured JSON. Defaults to `false`. |
+| `query` | string | ✅ | Search keyword, a query=keyword string, or a Reverb marketplace or shop URL. Only the keyword and page number of a keyword search are applied, other filters are ignored. |
+| `page` | number | — | Page number, starting at 1. Defaults to the page of the URL, else 1. |
+| `return_page_source` | boolean | — | When true, return the HTML of the search page in a result field instead of parsed data. Defaults to false. |
 
 ### Python example
 
@@ -245,17 +240,34 @@ print(json.dumps(data, indent=2, ensure_ascii=False)[:2000])
 type ReverbSearch = {
   results?: {
     url?: string;
+    make?: string;
+    shop?: {
+      name?: string;
+      slug?: string;
+      shop_id?: string;
+      location?: unknown;
+      feedback_percentage?: unknown;
+    };
+    year?: number;
+    model?: string;
     price?: number;
+    state?: string;
     title?: string;
+    finish?: string;
+    currency?: string;
+    condition?: string;
     image_url?: string;
+    inventory?: number;
     listing_id?: string;
+    price_display?: string;
+    offers_enabled?: boolean;
   }[];
   pagination?: {
     next?: string;
     page?: number;
     per_page?: number;
-    total_pages?: unknown;
-    total_results?: unknown;
+    total_pages?: number;
+    total_results?: number;
   };
 };
 
@@ -293,26 +305,36 @@ Example response from the API reference, abridged — real values depend on the 
 {
   "results": [
     {
-      "url": "https://reverb.com/fr/item/92086927-fanta-studio-guitar-2023-bege-heavy-duty-engine-metal",
-      "price": 847.45,
-      "title": "Fanta Studio Guitar 2023 - Bege Heavy Duty Engine Metal",
-      "image_url": "https://rvb-img.reverb.com/i/s--rmpkcW0d--/quality=medium-low,height=400,width=400,fit=cover,gravity=bottom/eashywrraatgvpugyof8.jpg",
-      "listing_id": "92086927"
-    },
-    {
-      "url": "https://reverb.com/fr/item/96872671-1988-gibson-sg-custom-antique-ivory-nitro-vintage-usa-guitar-w-original-chainsaw-case",
-      "price": 4150,
-      "title": "1988 Gibson SG Custom Antique Ivory Nitro Vintage USA Guitar w/ Original Chainsaw Case",
-      "image_url": "https://rvb-img.reverb.com/i/s--uy4zcAiS--/quality=medium-low,height=400,width=400,fit=cover,gravity=bottom/7b197daf-4157-4dbc-87eb-20de0…",
-      "listing_id": "96872671"
+      "url": "https://reverb.com/item/104301484",
+      "make": "Gibson",
+      "shop": {
+        "name": "Six String Brokerage LLC",
+        "slug": "six-string-brokerage-llc",
+        "shop_id": "127669",
+        "location": null,
+        "feedback_percentage": null
+      },
+      "year": 2007,
+      "model": "Guitar of the week Les Paul Classic Antique",
+      "price": 2299,
+      "state": "Live",
+      "title": "2007 Gibson Guitar of the week Les Paul Classic Antique Faded Cherry",
+      "finish": "Faded Cherry",
+      "currency": "USD",
+      "condition": "Very Good",
+      "image_url": "https://rvb-img.reverb.com/i/s--SCn7pqHd--/quality=medium-low,height=800,width=800,fit=contain/85ba9c44-b41e-4a44-8c23-99f1c9c8535e.jpg",
+      "inventory": 1,
+      "listing_id": "104301484",
+      "price_display": "$2,299",
+      "offers_enabled": true
     }
   ],
   "pagination": {
-    "next": "https://reverb.com/marketplace?query=guitar&product_type=electric-guitars&page=2",
+    "next": "https://reverb.com/marketplace?query=guitar&page=2",
     "page": 1,
-    "per_page": 56,
-    "total_pages": null,
-    "total_results": null
+    "per_page": 24,
+    "total_pages": 50,
+    "total_results": 812450
   }
 }
 ```
@@ -321,18 +343,29 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Listings: listing_id, title, url, make, model, year, finish, price, price_display, currency, condition, state, image_url, offers_enabled, inventory, shop. |
 | `results[].url` | string |  |
-| `results[].price` | number |  |
+| `results[].make` | string |  |
+| `results[].shop` | object |  |
+| `results[].year` | integer |  |
+| `results[].model` | string |  |
+| `results[].price` | integer |  |
+| `results[].state` | string |  |
 | `results[].title` | string |  |
+| `results[].finish` | string |  |
+| `results[].currency` | string |  |
+| `results[].condition` | string |  |
 | `results[].image_url` | string |  |
+| `results[].inventory` | integer |  |
 | `results[].listing_id` | string |  |
-| `pagination` | object |  |
+| `results[].price_display` | string |  |
+| `results[].offers_enabled` | boolean |  |
+| `pagination` | object | page, per_page, total_results, total_pages and next (URL of the next page, or null). |
 | `pagination.next` | string |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
-| `pagination.total_pages` | null |  |
-| `pagination.total_results` | null |  |
+| `pagination.total_pages` | integer |  |
+| `pagination.total_results` | integer |  |
 
 ## Code examples in other languages
 
@@ -361,7 +394,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — Reverb plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — Reverb plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=reverb-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -377,11 +410,11 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/reverb/product` **200**, `/v2/reverb/search` **200**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/reverb/product` **200**, `/v2/reverb/search` **200**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=reverb-scraper) for plans.
 
 ### What data does the Reverb API return?
 
-Each endpoint returns structured JSON: **Reverb Product** — `url`, `make`, `shop`, `shop.name`, `shop.slug`, `shop.shop_id`; **Reverb Search** — `results[]`, `results[].url`, `results[].price`, `results[].title`, `results[].image_url`, `results[].listing_id`.
+Each endpoint returns structured JSON: **Reverb Product** — `url`, `make`, `shop`, `shop.name`, `shop.slug`, `shop.shop_id`; **Reverb Search** — `results[]`, `results[].url`, `results[].make`, `results[].shop`, `results[].year`, `results[].model`.
 
 ### How do I paginate Reverb results?
 
@@ -424,20 +457,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=reverb-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=reverb-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=reverb-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=reverb-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>Reverb is a trademark of its respective owner. This repository is not affiliated with or endorsed by Reverb. Examples are released under the MIT license.</sub>
